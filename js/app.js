@@ -26,7 +26,7 @@ const resultsContainer =
 
 
 
-   function updateInputState() {
+function updateInputState() {
 
     const lines = input.value.split("\n");
 
@@ -102,6 +102,22 @@ function renderSummary(results) {
 
     );
 }
+function highlightError(result, error) {
+
+    const start = result.lineStart + error.start;
+
+    const end = result.lineStart + error.end;
+
+    input.focus();
+
+    input.setSelectionRange(start, end);
+
+    input.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
 
 function createResultCard(result) {
 
@@ -172,25 +188,52 @@ function createResultCard(result) {
                 "details"
             )
         );
-    }
-
-
-    // Invalid identifiers
+    }// Invalid identifiers
 
     else {
 
         for (const error of result.errors) {
 
-            card.append(
-                createElement(
-                    "p",
-                    error.message,
-                    "invalid"
-                )
+            const errorRow = createElement(
+                "div",
+                "",
+                "error-row"
             );
 
+            const message = createElement(
+                "span",
+                error.message,
+                "invalid"
+            );
+
+            const fixBtn = createElement(
+                "button",
+                "Fix →",
+                "fix-btn"
+            );
+
+            fixBtn.setAttribute(
+                "aria-label",
+                `Fix ${error.field} on line ${result.lineNumber}`
+            );
+
+            fixBtn.addEventListener("click", () => {
+                highlightError(result, error);
+            });
+
+            errorRow.append(message, fixBtn);
+
+            card.append(errorRow);
         }
     }
+
+
+    // Duplicate information
+
+
+    // Invalid identifiers
+
+
 
 
     // Duplicate information

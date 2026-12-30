@@ -7,12 +7,13 @@ import {
 export function processBatch(input) {
 
     // Separate input into individual lines
-    const lines = input.split(/\r\n|\n|\r/);
+   const lines = input.replace(/\r\n?/g, "\n").split("\n");
 
     const results = [];
 
     // Store first occurrence of each identifier
     const seen = new Map();
+    let offset = 0;
 
 
     for (let i = 0; i < lines.length; i++) {
@@ -21,7 +22,13 @@ export function processBatch(input) {
 
         const lineNumber = i + 1;
 
-        // Remove surrounding spaces
+        const leadingSpaces =
+            original.length - original.trimStart().length;
+
+        const lineStart = offset + leadingSpaces;
+
+        offset += original.length + 1;
+
         const trimmed = original.trim();
 
         // Skip empty lines
@@ -109,6 +116,7 @@ export function processBatch(input) {
 
         results.push({
             lineNumber,
+            lineStart,
             original,
             identifier,
             type,
