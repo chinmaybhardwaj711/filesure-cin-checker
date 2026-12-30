@@ -1,8 +1,74 @@
 import {
+     parseCIN,
     validateCIN,
     validateLLPIN
 } from "./validator.js";
 
+
+function resemblesLLPIN(identifier) {
+
+    let score = 0;
+
+    // First three uppercase letters
+    if (/^[A-Z]{3}/.test(identifier)) {
+        score++;
+    }
+
+    // Hyphen at fourth position
+    if (identifier[3] === "-") {
+        score++;
+    }
+
+    // Last four digits
+    if (/[0-9]{4}$/.test(identifier)) {
+        score++;
+    }
+
+    return score >= 2;
+}
+
+function resemblesCIN(identifier) {
+
+    if (identifier.length !== 21) {
+        return false;
+    }
+
+    const data = parseCIN(identifier);
+
+    let score = 0;
+
+    // Listing status
+    if (/^[LU]$/.test(data.listing)) {
+        score++;
+    }
+
+    // Industry code
+    if (/^[0-9]{5}$/.test(data.industry)) {
+        score++;
+    }
+
+    // State code
+    if (/^[A-Z]{2}$/.test(data.state)) {
+        score++;
+    }
+
+    // Incorporation year
+    if (/^[0-9]{4}$/.test(data.year)) {
+        score++;
+    }
+
+    // Company type
+    if (/^[A-Z]{3}$/.test(data.companyType)) {
+        score++;
+    }
+
+    // Registration number
+    if (/^[0-9]{6}$/.test(data.registrationNumber)) {
+        score++;
+    }
+
+    return score >= 4;
+}
 
 export function processBatch(input) {
 
@@ -49,53 +115,55 @@ export function processBatch(input) {
 
         // Identify CIN
 
-        if (
-            identifier.length === 21 ||
-            /^[LU][0-9]{5}/.test(identifier)
-        ) {
+        // Identify CIN
 
-            type = "Company";
+if (
+    resemblesCIN(identifier) ||
+    (
+        identifier.length !== 21 &&
+        /^[LU][0-9]{5}[A-Z]{2}[0-9]{4}/.test(identifier)
+    )
+) {
 
-            validation = validateCIN(identifier);
+    type = "Company";
 
-        }
+    validation = validateCIN(identifier);
 
+}
 
-        // Identify LLPIN
+// Identify LLPIN
 
-        else if (
-            identifier.length === 8 ||
-            /^[A-Z]{3}-/.test(identifier) ||
-            /^[A-Z]{3}[0-9]{4}$/.test(identifier)
-        ) {
+else if (
+    (identifier.length === 8 && resemblesLLPIN(identifier)) ||
+    /^[A-Z]{3}-/.test(identifier) ||
+    /^[A-Z]{3}[0-9]{4}$/.test(identifier)
+) {
 
-            type = "LLP";
+    type = "LLP";
 
-            validation = validateLLPIN(identifier);
+    validation = validateLLPIN(identifier);
 
-        }
+}
 
+// Unknown identifier
 
-        // Unknown identifier
+else {
 
-        else {
+    type = "Unknown";
 
-            type = "Unknown";
-
-            validation = {
-                valid: false,
-                errors: [
-                    {
-                        field: "format",
-                        message: "Expected a 21-character CIN or an LLPIN like AAA-1234",
-                        start: 0,
-                        end: identifier.length
-                    }
-                ],
-                data: null
-            };
-        }
-
+    validation = {
+        valid: false,
+        errors: [
+            {
+                field: "format",
+                message: "Expected a 21-character CIN or an LLPIN like AAA-1234",
+                start: 0,
+                end: identifier.length
+            }
+        ],
+        data: null
+    };
+}
 
         // Duplicate detection
 

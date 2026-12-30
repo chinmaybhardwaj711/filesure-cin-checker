@@ -130,3 +130,85 @@ test("Process 10000 identifiers", () => {
     assert.equal(result[9999].duplicateOf, 1);
 
 });
+
+test("Reject random eight-digit input as unknown", () => {
+
+    const result = processBatch("12345678");
+
+    assert.equal(result[0].type, "Unknown");
+    assert.equal(result[0].valid, false);
+
+});
+
+
+test("Reject random eight-letter input as unknown", () => {
+
+    const result = processBatch("ABCDEFGH");
+
+    assert.equal(result[0].type, "Unknown");
+
+});
+
+
+test("Recognise LLPIN with incorrect separator", () => {
+
+    const result = processBatch("ABC@1234");
+
+    assert.equal(result[0].type, "LLP");
+    assert.equal(result[0].valid, false);
+    assert.equal(result[0].errors[0].field, "separator");
+
+});
+
+
+// CIN structural classification tests
+
+test("Reject 21 random letters as unknown", () => {
+
+    const result = processBatch("A".repeat(21));
+
+    assert.equal(result[0].type, "Unknown");
+    assert.equal(result[0].valid, false);
+
+});
+
+
+test("Reject 21 random digits as unknown", () => {
+
+    const result = processBatch("1".repeat(21));
+
+    assert.equal(result[0].type, "Unknown");
+
+});
+
+
+test("Recognise CIN with multiple invalid fields", () => {
+
+    const result = processBatch("X12345ZZ2099XYZ123456");
+
+    assert.equal(result[0].type, "Company");
+    assert.equal(result[0].valid, false);
+    assert.equal(result[0].errors.length, 4);
+
+});
+
+
+test("Recognise CIN with incorrect length", () => {
+
+    const result = processBatch("U12345DL2020PTC12345");
+
+    assert.equal(result[0].type, "Company");
+    assert.equal(result[0].errors[0].field, "length");
+
+});
+
+
+test("Distinguish structural matching from validation", () => {
+
+    const result = processBatch("U12345ZZ2020PTC123456");
+
+    assert.equal(result[0].type, "Company");
+    assert.equal(result[0].valid, false);
+    assert.equal(result[0].errors[0].field, "state");
+
+});
