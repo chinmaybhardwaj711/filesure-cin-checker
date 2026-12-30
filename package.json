@@ -1,0 +1,15 @@
+{
+  "name": "filesure-cin-checker",
+  "version": "1.0.0",
+  "description": "Bulk validation and decoding of Indian CINs and LLPINs",
+  "type": "module",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "Chinmay Bhardwaj",
+  "license": "ISC"
+}
