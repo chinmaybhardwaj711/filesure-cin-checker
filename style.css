@@ -329,3 +329,168 @@ button:disabled {
     outline: 3px solid #d5baf5;
     outline-offset: 2px;
 }
+
+
+/* Visual CIN breakdown */
+
+.breakdown {
+    margin-top: 14px;
+}
+
+.breakdown summary {
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.breakdown-item {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background: #f4effc;
+    border-radius: 10px;
+    padding: 14px 6px;
+    gap: 6px;
+    overflow-wrap: anywhere;
+}
+
+.breakdown-item:nth-child(even) {
+    background: #eaf7f4;
+}
+
+.breakdown-item strong {
+    font-family: Consolas, monospace;
+    font-size: 18px;
+    color: var(--primary);
+}
+
+.breakdown-item:nth-child(even) strong {
+    color: #087a54;
+}
+
+.breakdown-item span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media (max-width: 750px) {
+
+    .breakdown-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+
+    .breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Interactive summary filters */
+
+.summary-item {
+    cursor: pointer;
+    transition: background-color 0.2s,
+                border-color 0.2s;
+}
+
+.summary-item:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f8f5ff;
+}
+
+.summary-item.active {
+    border-color: var(--primary);
+    background: #f0e8ff;
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.summary-item:focus-visible {
+    outline: 3px solid #d5baf5;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+    .summary {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-item {
+        padding: 12px 8px;
+    }
+}
+/* Results and CSV export */
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.export-btn {
+    background: white;
+    color: var(--primary);
+    border: 1px solid #d8c6ee;
+    padding: 11px 18px;
+    border-radius: 9px;
+}
+
+.export-btn:hover {
+    background: #f1eaff;
+}
+
+.export-btn:focus-visible {
+    outline: 3px solid #d5baf5;
+    outline-offset: 2px;
+}
+
+/* Final usability improvements */
+
+button:focus-visible,
+.breakdown summary:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.result-card {
+    transition: border-color 0.2s;
+}
+
+.result-card:hover {
+    border-color: #cbb3ef;
+}
+
+@media (max-width: 400px) {
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+    .primary-btn {
+        flex: 1;
+    }
+
+    .input-header {
+        flex-wrap: wrap;
+    }
+
+    .identifier {
+        font-size: 14px;
+    }
+
+    .nav-label {
+        font-size: 12px;
+    }
+}

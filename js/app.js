@@ -1,12 +1,14 @@
 import { processBatch } from "./batch.js";
-
+import { downloadCSV } from "./export.js";
 import {
     STATES,
     LISTING_STATUS,
     COMPANY_TYPES
 } from "./constants.js";
 
+const exportBtn = document.getElementById("exportBtn");
 
+let currentResults = [];
 const input = document.getElementById("identifierInput");
 
 const checkBtn = document.getElementById("checkBtn");
@@ -25,8 +27,17 @@ const resultsContainer =
     document.getElementById("resultsContainer");
 
 
+exportBtn.addEventListener("click", () => {
 
+    if (currentResults.length === 0) {
+        return;
+    }
+
+    downloadCSV(currentResults, input.value);
+
+});
 function updateInputState() {
+    currentResults = [];
 
     const lines = input.value.split("\n");
 
@@ -43,7 +54,11 @@ function updateInputState() {
 
     sampleBtn.disabled = input.value.trim() !== "";
 
-    resultsSection.hidden = true;
+   resultsSection.hidden = true;
+
+resultsContainer.replaceChildren();
+
+summary.replaceChildren();
 }
 function createElement(tag, text, className = "") {
 
@@ -56,51 +71,83 @@ function createElement(tag, text, className = "") {
     return element;
 }
 
-
 function renderSummary(results) {
 
     summary.replaceChildren();
 
-    const total = results.length;
+    const filters = [
 
-    const valid = results.filter(
-        result => result.valid
-    ).length;
+        {
+            label: "Total",
+            records: results,
+            style: ""
+        },
 
-    const invalid = total - valid;
+        {
+            label: "Valid",
+            records: results.filter(
+                result => result.valid
+            ),
+            style: "valid"
+        },
 
-    const duplicates = results.filter(
-        result => result.duplicateOf !== null
-    ).length;
+        {
+            label: "Invalid",
+            records: results.filter(
+                result => !result.valid
+            ),
+            style: "invalid"
+        },
+
+        {
+            label: "Duplicates",
+            records: results.filter(
+                result => result.duplicateOf !== null
+            ),
+            style: ""
+        }
+    ];
 
 
-    summary.append(
+    for (const filter of filters) {
 
-        createElement(
-            "div",
-            `Total: ${total}`,
-            "summary-item"
-        ),
+        const button = createElement(
+            "button",
+            `${filter.label}: ${filter.records.length}`,
+            `summary-item ${filter.style}`
+        );
 
-        createElement(
-            "div",
-            `Valid: ${valid}`,
-            "summary-item valid"
-        ),
+        button.disabled = filter.records.length === 0;
 
-        createElement(
-            "div",
-            `Invalid: ${invalid}`,
-            "summary-item invalid"
-        ),
+        const isSelected = filter.label === "Total";
 
-        createElement(
-            "div",
-            `Duplicates: ${duplicates}`,
-            "summary-item"
-        )
+        button.classList.toggle("active", isSelected);
 
-    );
+        button.setAttribute("aria-pressed", isSelected);
+
+
+        button.addEventListener("click", () => {
+
+            const buttons =
+                summary.querySelectorAll(".summary-item");
+
+            for (const btn of buttons) {
+
+                btn.classList.remove("active");
+
+                btn.setAttribute("aria-pressed", "false");
+            }
+
+            button.classList.add("active");
+
+            button.setAttribute("aria-pressed", "true");
+
+            renderResults(filter.records);
+
+        });
+
+        summary.append(button);
+    }
 }
 function highlightError(result, error) {
 
@@ -116,6 +163,61 @@ function highlightError(result, error) {
         behavior: "smooth",
         block: "center"
     });
+}
+function createBreakdown(data) {
+
+    const container = createElement(
+        "details",
+        "",
+        "breakdown"
+    );
+
+    const title = createElement(
+        "summary",
+        "View CIN breakdown"
+    );
+
+    const grid = createElement(
+        "div",
+        "",
+        "breakdown-grid"
+    );
+
+    const fields = [
+        [data.listing, LISTING_STATUS[data.listing]],
+        [data.industry, "Industry code"],
+        [data.state, STATES[data.state]],
+        [data.year, "Incorporation year"],
+        [data.companyType, COMPANY_TYPES[data.companyType]],
+        [data.registrationNumber, "Registration number"]
+    ];
+
+    for (const [value, label] of fields) {
+
+        const item = createElement(
+            "div",
+            "",
+            "breakdown-item"
+        );
+
+        const code = createElement(
+            "strong",
+            value
+        );
+
+        const description = createElement(
+            "span",
+            label
+        );
+
+        item.append(code, description);
+
+        grid.append(item);
+    }
+
+    container.append(title, grid);
+
+    return container;
 }
 
 
@@ -157,24 +259,26 @@ function createResultCard(result) {
 
     if (result.valid && result.type === "Company") {
 
-        const data = result.data;
+    const data = result.data;
 
-        const details = [
-            "Company",
-            LISTING_STATUS[data.listing],
-            STATES[data.state],
-            data.year,
-            COMPANY_TYPES[data.companyType]
-        ];
+    const details = [
+        "Company",
+        LISTING_STATUS[data.listing],
+        STATES[data.state],
+        data.year,
+        COMPANY_TYPES[data.companyType]
+    ];
 
-        card.append(
-            createElement(
-                "p",
-                details.join(" · "),
-                "details"
-            )
-        );
-    }
+    card.append(
+        createElement(
+            "p",
+            details.join(" · "),
+            "details"
+        )
+    );
+
+    card.append(createBreakdown(data));
+}
 
 
     // Valid LLP
@@ -309,6 +413,7 @@ function renderResults(results) {
 checkBtn.addEventListener("click", () => {
 
     const results = processBatch(input.value);
+    currentResults = results;
 
     if (results.length === 0) {
         return;
