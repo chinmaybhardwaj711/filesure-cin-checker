@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CIN & LLPIN Checker | FileSure</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="container nav-content">
+
+            <div class="logo">FileSure</div>
+
+            <span class="nav-label">
+                Company Tools
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="intro">
+
+            <h1>CIN & LLPIN Checker</h1>
+
+            <p>
+                Validate and decode Indian company and LLP
+                identifiers in seconds.
+            </p>
+
+        </section>
+
+
+        <section class="input-card">
+
+            <div class="input-header">
+
+                <label for="identifierInput">
+                    Enter identifiers
+                </label>
+
+                <button id="sampleBtn" class="text-btn">
+                    Try sample data
+                </button>
+
+            </div>
+
+
+            <textarea
+                id="identifierInput"
+                placeholder="Paste one CIN or LLPIN per line"
+                spellcheck="false"
+                rows="7"
+            ></textarea>
+
+
+            <div class="input-footer">
+
+                <span id="lineCount">
+                    0 identifiers
+                </span>
+
+                <div class="actions">
+
+                    <button id="clearBtn" class="secondary-btn">
+                        Clear
+                    </button>
+
+                    <button id="checkBtn" class="primary-btn">
+                        Check identifiers →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <p class="privacy-note">
+            Processed locally in your browser.
+            Format validation only. Registration is not verified.
+        </p>
+
+
+        <section id="resultsSection" hidden>
+
+            <h2>Results</h2>
+
+            <div id="summary" class="summary"
+                 aria-live="polite">
+            </div>
+
+            <div id="resultsContainer"></div>
+
+        </section>
+
+    </main>
+
+
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+
+</html>

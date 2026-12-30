@@ -1,0 +1,294 @@
+/* Global settings */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #7138bd;
+    --primary-dark: #57269b;
+    --background: #f7f8fc;
+    --white: #ffffff;
+    --text: #202238;
+    --muted: #636b80;
+    --border: #e1e4ed;
+    --success: #087a54;
+    --error: #b42338;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    width: 92%;
+    max-width: 960px;
+    margin: auto;
+}
+
+
+/* Navbar */
+
+.navbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 72px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 14px;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
+}
+
+
+/* Introduction */
+
+.intro {
+    margin: 48px 0 28px;
+}
+
+.intro h1 {
+    font-size: 40px;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.intro p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* Input section */
+
+.input-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(25, 30, 60, 0.04);
+}
+
+.input-header,
+.input-footer,
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-header,
+.input-footer {
+    justify-content: space-between;
+}
+
+.input-header label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    margin: 16px 0;
+    padding: 18px;
+    border: 1px solid #cfd3df;
+    border-radius: 10px;
+    background: #fbfcff;
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    line-height: 1.8;
+    resize: vertical;
+    color: var(--text);
+}
+
+textarea:focus {
+    outline: 3px solid #e6d8fa;
+    border-color: var(--primary);
+}
+
+
+/* Buttons */
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    transition: background-color 0.2s;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 14px 22px;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    background: #f0f1f6;
+    color: var(--text);
+    padding: 14px 18px;
+}
+
+.secondary-btn:hover {
+    background: #e3e5ed;
+}
+
+.text-btn {
+    background: transparent;
+    color: var(--primary);
+    padding: 8px;
+}
+
+.text-btn:hover {
+    background: #f3edfc;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Supporting information */
+
+#lineCount,
+.privacy-note {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.privacy-note {
+    margin: 16px 0 32px;
+}
+
+
+/* Results */
+
+#resultsSection {
+    margin-bottom: 60px;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.summary-item {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.result-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.identifier {
+    font-family: Consolas, monospace;
+    font-weight: 600;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.valid {
+    color: var(--success);
+}
+
+.invalid {
+    color: var(--error);
+}
+
+.details {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.duplicate {
+    color: #925500;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .intro {
+        margin-top: 30px;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+    }
+
+    .input-card {
+        padding: 16px;
+    }
+
+    .input-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions {
+        justify-content: flex-end;
+    }
+
+    .input-header label {
+        font-size: 14px;
+    }
+
+    .primary-btn {
+        padding: 13px 16px;
+    }
+
+    .result-card {
+        padding: 15px;
+    }
+}
