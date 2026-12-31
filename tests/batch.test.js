@@ -212,3 +212,203 @@ test("Distinguish structural matching from validation", () => {
     assert.equal(result[0].errors[0].field, "state");
 
 });
+
+
+// Heuristic classification and diagnostic regression tests
+
+const diagnosticCases = [
+
+    // Unrelated text should remain unknown
+
+    [
+        "XYZ-HELLO WORLD",
+        "Unknown",
+        ["format"]
+    ],
+
+    // Malformed CIN with incorrect listing and length
+
+    [
+        "X12345DL2020PTC12345",
+        "Company",
+        ["length"]
+    ],
+
+    // Missing LLPIN separator
+
+    [
+        "AAA1234",
+        "LLP",
+        ["separator"]
+    ],
+
+    // Preserve short LLPIN recognition
+
+    [
+        "AAA-123",
+        "LLP",
+        ["length"]
+    ],
+
+    // Preserve long LLPIN recognition
+
+    [
+        "AAA-12345",
+        "LLP",
+        ["length"]
+    ],
+
+    // Incorrect LLPIN prefix
+
+    [
+        "A1A-1234",
+        "LLP",
+        ["prefix"]
+    ],
+
+    // Incorrect LLPIN registration number
+
+    [
+        "AAA-12AB",
+        "LLP",
+        ["registrationNumber"]
+    ],
+
+    // Preserve multiple CIN error reporting
+
+    [
+        "X12345ZZ2099XYZ123456",
+        "Company",
+        [
+            "listing",
+            "state",
+            "year",
+            "companyType"
+        ]
+    ]
+
+];
+
+
+for (const [input, type, fields] of diagnosticCases) {
+
+    test(`Diagnose ${input}`, () => {
+
+        const [result] = processBatch(input);
+
+        assert.equal(result.valid, false);
+
+        assert.equal(result.type, type);
+
+        assert.deepEqual(
+            result.errors.map(error => error.field).sort(),
+            [...fields].sort()
+        );
+
+
+        // Missing separator should identify the insertion point
+
+        if (input === "AAA1234") {
+
+            assert.match(
+                result.errors[0].message,
+                /hyphen/i
+            );
+
+            assert.deepEqual(
+                [
+                    result.errors[0].start,
+                    result.errors[0].end
+                ],
+                [3, 3]
+            );
+
+        }
+
+    });
+
+}
+// Classification boundary regression tests
+
+const boundaryCases = [
+
+    // LLPIN with too few registration digits
+    [
+        "AAA-12",
+        "Unknown",
+        "format"
+    ],
+
+    // LLPIN with excessive registration digits
+    [
+        "AAA-123456",
+        "Unknown",
+        "format"
+    ],
+
+    // Extremely long numeric suffix
+    [
+        "AAA-" + "1".repeat(10000),
+        "Unknown",
+        "format"
+    ],
+
+    // CIN prefix followed by unrelated text
+    [
+        "U12345DL2020HELLO WORLD",
+        "Unknown",
+        "format"
+    ],
+
+    // Valid CIN followed by arbitrary text
+    [
+        "U12345DL2020PTC123456 notes",
+        "Unknown",
+        "format"
+    ],
+
+    // CIN with two extra registration digits
+    [
+        "U12345DL2020PTC12345678",
+        "Unknown",
+        "format"
+    ],
+
+    // Preserve recognition of one extra digit
+    [
+        "U12345DL2020PTC1234567",
+        "Company",
+        "length"
+    ],
+
+    // Preserve registration-specific diagnostics
+    [
+        "U12345DL2020PTC12345A",
+        "Company",
+        "registrationNumber"
+    ]
+
+];
+
+
+for (const [input, type, field] of boundaryCases) {
+
+    test(
+        `Boundary: ${input.slice(0, 30)} (${input.length} chars)`,
+        () => {
+
+            const [result] = processBatch(input);
+
+            assert.equal(result.valid, false);
+
+            assert.equal(result.type, type);
+
+            assert.deepEqual(
+                result.errors.map(error => error.field),
+                [field]
+            );
+
+        }
+    );
+
+}

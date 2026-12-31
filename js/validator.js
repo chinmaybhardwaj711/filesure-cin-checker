@@ -2,6 +2,7 @@ import {
     LISTING_STATUS,
     COMPANY_TYPES,
     STATES
+    
 } from "./constants.js";
 
 
@@ -165,6 +166,24 @@ export function validateCIN(cin) {
 export function validateLLPIN(llpin) {
 
     const errors = [];
+        // Detect a missing hyphen before generic length validation
+
+    if (/^[A-Z]{3}[0-9]{4}$/.test(llpin)) {
+
+        return {
+            valid: false,
+            errors: [
+                {
+                    field: "separator",
+                    message: "Missing hyphen after the first three letters. Use AAA-1234.",
+                    start: 3,
+                    end: 3
+                }
+            ],
+            data: null
+        };
+
+    }
 
 
     // 1. Validate length

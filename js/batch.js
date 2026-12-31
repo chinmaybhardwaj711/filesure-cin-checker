@@ -113,57 +113,59 @@ export function processBatch(input) {
         let validation;
 
 
-        // Identify CIN
+              // Identify CIN
+        // Allow one missing or extra registration digit
+        // for structurally recognisable malformed CINs.
 
-        // Identify CIN
+        if (
+            resemblesCIN(identifier) ||
+            /^[A-Z][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{5,7}$/
+                .test(identifier)
+        ) {
 
-if (
-    resemblesCIN(identifier) ||
-    (
-        identifier.length !== 21 &&
-        /^[LU][0-9]{5}[A-Z]{2}[0-9]{4}/.test(identifier)
-    )
-) {
+            type = "Company";
+            validation = validateCIN(identifier);
 
-    type = "Company";
+        }
 
-    validation = validateCIN(identifier);
+        // Identify LLPIN
+        // Recognise incorrect lengths and missing hyphens
+        // without accepting unrestricted trailing text.
 
-}
+        else if (
+            (
+                identifier.length === 8 &&
+                resemblesLLPIN(identifier)
+            ) ||
+            /^[A-Z]{3}-[0-9]{3,5}$/.test(identifier) ||
+            /^[A-Z]{3}[0-9]{4}$/.test(identifier)
+        ) {
 
-// Identify LLPIN
+            type = "LLP";
+            validation = validateLLPIN(identifier);
 
-else if (
-    (identifier.length === 8 && resemblesLLPIN(identifier)) ||
-    /^[A-Z]{3}-/.test(identifier) ||
-    /^[A-Z]{3}[0-9]{4}$/.test(identifier)
-) {
+        }
 
-    type = "LLP";
+        // Unknown identifier
 
-    validation = validateLLPIN(identifier);
+        else {
 
-}
+            type = "Unknown";
 
-// Unknown identifier
+            validation = {
+                valid: false,
+                errors: [
+                    {
+                        field: "format",
+                        message: "Expected a 21-character CIN or an LLPIN like AAA-1234",
+                        start: 0,
+                        end: identifier.length
+                    }
+                ],
+                data: null
+            };
 
-else {
-
-    type = "Unknown";
-
-    validation = {
-        valid: false,
-        errors: [
-            {
-                field: "format",
-                message: "Expected a 21-character CIN or an LLPIN like AAA-1234",
-                start: 0,
-                end: identifier.length
-            }
-        ],
-        data: null
-    };
-}
+        }
 
         // Duplicate detection
 
