@@ -312,13 +312,13 @@ function createResultCard(result) {
 
             const fixBtn = createElement(
                 "button",
-                "Fix →",
+                "Locate error →",
                 "fix-btn"
             );
 
             fixBtn.setAttribute(
-                "aria-label",
-                `Fix ${error.field} on line ${result.lineNumber}`
+            "aria-label",
+            `Locate ${error.field} error on line ${result.lineNumber}`
             );
 
             fixBtn.addEventListener("click", () => {
