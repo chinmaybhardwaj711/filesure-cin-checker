@@ -54,7 +54,7 @@ export const STATES = {
     MZ: "Mizoram",
     NL: "Nagaland",
     OR: "Odisha",
-    PN: "Maharashtra (Pune)",
+    PN: "Maharashtra",
     PY: "Puducherry",
     PB: "Punjab",
     RJ: "Rajasthan",
@@ -64,5 +64,16 @@ export const STATES = {
     TR: "Tripura",
     UP: "Uttar Pradesh",
     UR: "Uttarakhand",
-    WB: "West Bengal"
+    WB: "West Bengal",
+    OR: "Odisha",
+    OD: "Odisha",
+
+    TN: "Tamil Nadu",
+    TZ: "Tamil Nadu",
+
+    TG: "Telangana",
+    TS: "Telangana",
+
+    UR: "Uttarakhand",
+    UT: "Uttarakhand",
 };

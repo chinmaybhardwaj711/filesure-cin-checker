@@ -2,6 +2,10 @@ import test from "node:test";
 
 import assert from "node:assert/strict";
 
+
+import { STATES } from "../js/constants.js";
+
+
 import {
     parseCIN,
     validateCIN,
@@ -151,3 +155,22 @@ test("Recognise LH as Ladakh state code", () => {
     assert.equal(result.data.state, "LH");
 
 });
+
+
+for (const [code, cin, state] of [
+    ["TZ", "L29269TZ1962PLC000463", "Tamil Nadu"],
+    ["TS", "U62020TS2023PTC175114", "Telangana"],
+    ["OD", "U42900OD2024PTC044766", "Odisha"],
+    ["UT", "U11011UT2024PLC018229", "Uttarakhand"],
+    ["PN", "L65993PN2007PLC130076", "Maharashtra"]
+]) {
+    test(`${code} decodes to ${state}`, () => {
+
+        const result = validateCIN(cin);
+
+        assert.equal(result.valid, true, JSON.stringify(result.errors));
+        assert.equal(result.data.state, code);
+        assert.equal(STATES[result.data.state], state);
+
+    });
+}
