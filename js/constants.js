@@ -25,6 +25,9 @@ export const COMPANY_TYPES = {
 
 
 // State and Union Territory codes
+// Multiple CIN codes can represent the same state due to
+// historical changes and regional ROC jurisdictions.
+// Values represent states or union territories, not ROC cities.
 
 export const STATES = {
     AN: "Andaman and Nicobar Islands",
@@ -48,32 +51,39 @@ export const STATES = {
     LH: "Ladakh",
     LD: "Lakshadweep",
     MP: "Madhya Pradesh",
+
+    // Maharashtra
     MH: "Maharashtra",
+    PN: "Maharashtra",
+
     MN: "Manipur",
     ML: "Meghalaya",
     MZ: "Mizoram",
     NL: "Nagaland",
+
+    // Odisha
     OR: "Odisha",
-    PN: "Maharashtra",
+    OD: "Odisha",
+
     PY: "Puducherry",
     PB: "Punjab",
     RJ: "Rajasthan",
     SK: "Sikkim",
-    TN: "Tamil Nadu",
-    TG: "Telangana",
-    TR: "Tripura",
-    UP: "Uttar Pradesh",
-    UR: "Uttarakhand",
-    WB: "West Bengal",
-    OR: "Odisha",
-    OD: "Odisha",
 
+    // Tamil Nadu
     TN: "Tamil Nadu",
     TZ: "Tamil Nadu",
 
+    // Telangana
     TG: "Telangana",
     TS: "Telangana",
 
+    TR: "Tripura",
+    UP: "Uttar Pradesh",
+
+    // Uttarakhand
     UR: "Uttarakhand",
     UT: "Uttarakhand",
+
+    WB: "West Bengal"
 };
